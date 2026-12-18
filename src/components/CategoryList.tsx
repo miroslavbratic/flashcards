@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { CATEGORIES, CATEGORY_LABELS, cardsInCategory } from "../data/flashcards.ts";
 import type { Category } from "../data/flashcards.ts";
 
@@ -25,11 +26,13 @@ function CategoryItem({
   const count = cardsInCategory(category).length;
 
   return (
-    <li className="category-card">
-      <h2>{CATEGORY_LABELS[category]}</h2>
-      <p>
-        {count} cards ready for {mode}
-      </p>
+    <li>
+      <Link className="category-card" to={`/${mode}/${category}`}>
+        <h2>{CATEGORY_LABELS[category]}</h2>
+        <p>
+          {count} cards ready for {mode}
+        </p>
+      </Link>
     </li>
   );
 }
