@@ -163,3 +163,78 @@ h1 {
 .back-row {
   margin-top: 1.5rem;
 }
+
+.flashcard {
+  display: block;
+  width: 100%;
+  height: 16rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.flashcard-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.flashcard.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 1px solid #e4dccb;
+  border-radius: 1.1rem;
+  background: #fffdf8;
+  backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: #0f6e56;
+  border-color: #0c5a47;
+  color: #fff;
+}
+
+.flashcard-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.flashcard-front .flashcard-label {
+  color: #0f6e56;
+}
+
+.flashcard-back .flashcard-label {
+  color: rgb(255 255 255 / 80%);
+}
+
+.flashcard-word {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.flashcard:focus-visible {
+  outline: 2px solid #0f6e56;
+  outline-offset: 4px;
+  border-radius: 1.1rem;
+}
