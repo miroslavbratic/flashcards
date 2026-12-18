@@ -24,6 +24,11 @@ dist-ssr
 /playwright/.cache/
 /playwright/.auth/
 
+# Cursor local data. Project rules stay tracked.
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

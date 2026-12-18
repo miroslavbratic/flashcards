@@ -2,6 +2,8 @@ export const CATEGORIES = ["animals", "food", "verbs"] as const;
 
 export type Category = (typeof CATEGORIES)[number];
 
+export type PracticeMode = "study" | "quiz";
+
 export const CATEGORY_LABELS: Record<Category, string> = {
   animals: "Animals",
   food: "Food",
@@ -13,14 +15,14 @@ export interface MultipleChoiceQuiz {
   options: [string, string, string, string];
 }
 
-export interface Flashcard {
+export interface VocabularyCard {
   category: Category;
   spanish: string;
   english: string;
   quiz: MultipleChoiceQuiz;
 }
 
-export const flashcards: Flashcard[] = [
+export const flashcards: VocabularyCard[] = [
   {
     category: "animals",
     spanish: "el gato",
@@ -131,6 +133,12 @@ export const flashcards: Flashcard[] = [
   },
 ];
 
-export function cardsInCategory(category: Category): Flashcard[] {
+// Keep only the cards in the category the user picked.
+export function cardsInCategory(category: Category): VocabularyCard[] {
   return flashcards.filter((card) => card.category === category);
+}
+
+// Accept only the three known category ids from the route.
+export function isCategory(value: string | undefined): value is Category {
+  return CATEGORIES.includes(value as Category);
 }

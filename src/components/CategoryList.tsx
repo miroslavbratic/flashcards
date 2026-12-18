@@ -1,11 +1,16 @@
 import { Link } from "react-router-dom";
-import { CATEGORIES, CATEGORY_LABELS, cardsInCategory } from "../data/flashcards.ts";
-import type { Category } from "../data/flashcards.ts";
+import {
+  CATEGORIES,
+  CATEGORY_LABELS,
+  cardsInCategory,
+} from "../data/flashcards.ts";
+import type { Category, PracticeMode } from "../data/flashcards.ts";
 
 interface CategoryListProps {
-  mode: "study" | "quiz";
+  mode: PracticeMode;
 }
 
+// List every category and link it to the study or quiz route for that mode.
 export function CategoryList({ mode }: CategoryListProps) {
   return (
     <ul className="category-list">
@@ -21,7 +26,7 @@ function CategoryItem({
   mode,
 }: {
   category: Category;
-  mode: "study" | "quiz";
+  mode: PracticeMode;
 }) {
   const count = cardsInCategory(category).length;
 

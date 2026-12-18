@@ -1,0 +1,18 @@
+---
+description: Comment the key parts of the code to explain what they do
+alwaysApply: true
+---
+
+# Comments
+
+Add a short comment on the key parts of the code explaining what that code does. Key parts include a function's main behavior, a branch that changes the flow, and a non-obvious calculation.
+
+Skip comments that only repeat a name or a single obvious line.
+
+```ts
+// Keep only the cards in the category the user picked.
+const cards = flashcards.filter((card) => card.category === category);
+
+// count is the number of cards.
+const count = cards.length;
+```

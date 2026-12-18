@@ -1,16 +1,16 @@
-import { Link } from "react-router-dom";
 import { CategoryList } from "../components/CategoryList.tsx";
+import { PageSection } from "../components/PageSection.tsx";
 
 export function CategorySelectionPage() {
   return (
-    <section>
-      <p className="eyebrow">Study mode</p>
-      <h1>Category selection</h1>
-      <p className="lede">Choose a category to study.</p>
+    <PageSection
+      eyebrow="Study mode"
+      title="Category selection"
+      lede="Choose a category to study."
+      backTo="/"
+      backLabel="Back to home"
+    >
       <CategoryList mode="study" />
-      <p className="back-row">
-        <Link to="/">Back to home</Link>
-      </p>
-    </section>
+    </PageSection>
   );
 }

@@ -1,5 +1,26 @@
 import { Link } from "react-router-dom";
 
+const homeModes = [
+  {
+    to: "/study",
+    color: "red",
+    title: "Study Mode",
+    detail: "Flip cards and mark what you know",
+  },
+  {
+    to: "/quiz",
+    color: "green",
+    title: "Quiz Mode",
+    detail: "Choose a category and test yourself",
+  },
+  {
+    to: "/stats",
+    color: "blue",
+    title: "Stats Page",
+    detail: "Review how many cards you have studied",
+  },
+] as const;
+
 export function HomePage() {
   return (
     <section className="home">
@@ -10,18 +31,17 @@ export function HomePage() {
         mode to get started.
       </p>
       <nav className="home-nav" aria-label="Study modes">
-        <Link className="mode-link mode-link--red" to="/study">
-          <span className="mode-title">Study Mode</span>
-          <span className="mode-detail">Flip cards and mark what you know</span>
-        </Link>
-        <Link className="mode-link mode-link--green" to="/quiz">
-          <span className="mode-title">Quiz Mode</span>
-          <span className="mode-detail">Choose a category and test yourself</span>
-        </Link>
-        <Link className="mode-link mode-link--blue" to="/stats">
-          <span className="mode-title">Stats Page</span>
-          <span className="mode-detail">Review how many cards you have studied</span>
-        </Link>
+        {/* One colored link for each practice mode. */}
+        {homeModes.map((mode) => (
+          <Link
+            key={mode.to}
+            className={`mode-link mode-link--${mode.color}`}
+            to={mode.to}
+          >
+            <span className="mode-title">{mode.title}</span>
+            <span className="mode-detail">{mode.detail}</span>
+          </Link>
+        ))}
       </nav>
     </section>
   );

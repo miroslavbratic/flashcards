@@ -1,18 +1,15 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
+import { PageSection } from "../components/PageSection.tsx";
 import {
-  CATEGORIES,
   CATEGORY_LABELS,
   cardsInCategory,
-  type Category,
+  isCategory,
 } from "../data/flashcards.ts";
-
-function isCategory(value: string | undefined): value is Category {
-  return CATEGORIES.includes(value as Category);
-}
 
 export function QuizSessionPage() {
   const { category } = useParams();
 
+  // Unknown categories are not a quiz, so send the user back to the list.
   if (!isCategory(category)) {
     return <Navigate to="/quiz" replace />;
   }
@@ -20,15 +17,12 @@ export function QuizSessionPage() {
   const cards = cardsInCategory(category);
 
   return (
-    <section>
-      <p className="eyebrow">Quiz mode</p>
-      <h1>{CATEGORY_LABELS[category]}</h1>
-      <p className="lede">
-        {cards.length} cards selected. Quiz session UI comes next.
-      </p>
-      <p className="back-row">
-        <Link to="/quiz">Back to categories</Link>
-      </p>
-    </section>
+    <PageSection
+      eyebrow="Quiz mode"
+      title={CATEGORY_LABELS[category]}
+      lede={`${cards.length} cards selected. Quiz session UI comes next.`}
+      backTo="/quiz"
+      backLabel="Back to categories"
+    />
   );
 }

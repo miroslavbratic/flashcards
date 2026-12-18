@@ -164,6 +164,36 @@ h1 {
   margin-top: 1.5rem;
 }
 
+.card-progress {
+  margin-top: 1rem;
+  color: #5e574e;
+}
+
+.mark-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.mark-button {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 0.9rem;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mark-button--right {
+  background: #1f9d4a;
+}
+
+.mark-button--wrong {
+  background: #d92d2d;
+}
+
 .flashcard {
   display: block;
   width: 100%;
